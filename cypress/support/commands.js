@@ -23,3 +23,27 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+/// <reference types="Cypress" />
+import './commands';
+
+//custom cammand for login functionality
+import { loginPage } from "../Pages/loginPage"
+import loginData from '../fixtures/loginData.json'
+const loginObj = new loginPage()
+
+Cypress.Commands.add('login', () => {
+        loginObj.openUrl()
+        loginObj.enterUserName(loginData.username)
+        loginObj.enterPassword(loginData.password)
+        loginObj.clickLogin()
+});
+
+Cypress.Commands.add('add_products',(productNames)=>{
+    productNames.forEach((name) => {
+        cy.contains('.inventory_item', name)
+          .within(() => {
+              cy.get('[id^="add-to-cart-"]').click();
+          });
+    });
+})

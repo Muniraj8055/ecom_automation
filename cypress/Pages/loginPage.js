@@ -34,7 +34,24 @@ export class loginPage{
     successfulLoginAssersion(){
         cy.get('.header_secondary_container .title')
         .should('be.visible')
-        .and('have.text', 'Product');
+        .and('have.text', 'Products');
+    }
+
+    productTextAssersion(){
+        cy.get('.header_secondary_container .title')
+        .should('be.visible')
+        .and('have.text', 'Products');
+    }
+
+    logoAssertion(){
+         cy.get('.app_logo')
+        .should('be.visible')
+    }
+
+    productLogoAssersion(){
+        cy.get('.header_secondary_container .title')
+        .should('be.visible')
+        .and('have.text', 'Products');
     }
 
     invalidEntryAsserion(){

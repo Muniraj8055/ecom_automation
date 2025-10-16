@@ -1,0 +1,18 @@
+import { cartPage } from "../../Pages/home"
+
+const cartObj = new cartPage()
+
+describe('Cart functionality',()=>{
+
+    before(()=>{
+        cy.login()
+        cy.add_products([
+            'Sauce Labs Backpack',
+            'Sauce Labs Bolt T-Shirt',
+            'Sauce Labs Bike Light'
+        ])
+    })
+    it('remove single item from cart',()=>{
+        cartObj.removeSingleProductsFromCart()
+    })
+})
